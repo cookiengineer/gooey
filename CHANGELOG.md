@@ -11,6 +11,7 @@
 
 ### Added
 
+- Added [webgl](/bindings/webgl) bindings
 - Added [reactive](/components/reactive) package
 - Added [virtual](/components/virtual) package
 - Added [interfaces.Scheduler](/components/interfaces/Scheduler.go) interface, and `SetScheduler()` to [interfaces.Component](/components/interfaces/Component.go) and [interfaces.View](/components/interfaces/View.go)

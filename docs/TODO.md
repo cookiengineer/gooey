@@ -75,6 +75,12 @@
 - [ ] Implement `canvas2d/ImageBitmap` type
 - [ ] Implement `canvas2d/ImageData` type
 
+## bindings/webgl
+
+- [ ] Review and stabilize the public API
+- [ ] Implement the remaining `WebGL2RenderingContext` methods
+- [ ] Add `getExtension()` and `getSupportedExtensions()` support
+
 ## bindings/crypto/aesgcm
 
 - [ ] Maybe there's a use case for AES-GCM's `additionalData` and `tagLength` parameters of
