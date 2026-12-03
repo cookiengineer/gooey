@@ -77,7 +77,6 @@
 
 ## bindings/webgl
 
-- [ ] Review and stabilize the public API
 - [ ] Implement the remaining `WebGL2RenderingContext` methods
 - [ ] Add `getExtension()` and `getSupportedExtensions()` support
 
