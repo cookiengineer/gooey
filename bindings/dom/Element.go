@@ -93,7 +93,7 @@ func (element *Element) Append(child *Element) {
 func (element *Element) Children() []*Element {
 
 	result := make([]*Element, 0)
-	value  := element.Value.Get("children")
+	value := element.Value.Get("children")
 
 	if !value.IsNull() && !value.IsUndefined() {
 
@@ -518,6 +518,59 @@ func (element *Element) SetAttribute(name string, value string) bool {
 
 }
 
+// GetStyleProperty returns an inline CSS custom property or style value.
+func (element *Element) GetStyleProperty(name string) string {
+
+	var result string
+
+	if element.Value != nil {
+		style := element.Value.Get("style")
+
+		if !style.IsNull() && !style.IsUndefined() {
+			result = style.Call("getPropertyValue", name).String()
+		}
+	}
+
+	return result
+
+}
+
+// SetStyleProperty sets an inline CSS custom property or style value.
+func (element *Element) SetStyleProperty(name string, value string) bool {
+
+	var result bool
+
+	if element.Value != nil {
+		style := element.Value.Get("style")
+
+		if !style.IsNull() && !style.IsUndefined() {
+			style.Call("setProperty", name, value)
+			result = true
+		}
+	}
+
+	return result
+
+}
+
+// RemoveStyleProperty removes an inline CSS custom property or style value.
+func (element *Element) RemoveStyleProperty(name string) bool {
+
+	var result bool
+
+	if element.Value != nil {
+		style := element.Value.Get("style")
+
+		if !style.IsNull() && !style.IsUndefined() {
+			style.Call("removeProperty", name)
+			result = true
+		}
+	}
+
+	return result
+
+}
+
 func (element *Element) SetClassName(value string) bool {
 
 	var result bool
@@ -554,4 +607,3 @@ func (element *Element) SetTextContent(value string) bool {
 	return true
 
 }
-
